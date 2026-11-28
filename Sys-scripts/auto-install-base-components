@@ -1,6 +1,47 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-install-base-components - Install base OS components
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-install-base-components component [component ...]
+#       
+#   Description:
+#       The
+#       .B auto-install-base-components
+#       command installs components of the base operating system (such as
+#       the kernel and source files) where applicable.  The base OS is
+#       separate from third party packages and is generally installed
+#       by unpacking simple tarballs on BSD systems, except
+#       FreeBSD systems using pkgbase(7), where the FreeBSD ports system
+#       is used to deploy base components.  If using pkgbase(7) on
+#       FreeBSD, base components are installed using pkg(8), like third
+#       party packages, though from a separate repository.
+#       
+#   Arguments:
+#       component   Base component to install (varies by OS)
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-install-base-components src kernel-dbg
+#
+#   Files:
+#       /boot, /usr/src
+#
+#   See also:
+#       auto-admin(8), tar(1)
+#
+#   History:
+#   Date        Name        Modification
 #   2021-09-23  Jason Bacon Begin
+#   2026-11-28  Jason Bacon Add man page template
+##########################################################################
 
 usage()
 {
