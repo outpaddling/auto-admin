@@ -68,7 +68,7 @@ DragonFly|FreeBSD)
 	auto-append-line $pkg $(auto-localbase)/etc/auto-admin/critical-packages nocomment
     done
     if ! pkg info -q $pkg; then
-	printf "Warning: $pkg is not currently installed.\n"
+	printf "$0: Warning: $pkg is not currently installed.\n"
 	exit 1
     fi
     ;;

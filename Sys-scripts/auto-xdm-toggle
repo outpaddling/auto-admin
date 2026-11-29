@@ -80,7 +80,6 @@ tty_toggle()
 	    }
 	  }' /etc/ttys > /tmp/ttys.auto-xdm-toggle
     mv -f /tmp/ttys.auto-xdm-toggle /etc/ttys
-    
     kill -HUP 1
 }
 
@@ -107,7 +106,7 @@ DragonFly|FreeBSD)
     # xdm may be enabled as a service via rc.conf or via /etc/ttys.
     # Use rc.conf if someone has enabled xdm there, otherwise use ttys.
     # Clean up if it's enabled in both places.
-    if grep -q '^xdm_enable' /etc/rc.conf; then
+    if auto-service-enabled xdm; then
 	# Make sure xdm is not enabled in two places.
 	tty_toggle off
 	if [ $New_state = off ]; then
