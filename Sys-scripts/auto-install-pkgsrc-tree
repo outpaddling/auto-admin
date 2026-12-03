@@ -1,9 +1,35 @@
 #!/bin/sh -e
 
-#   Description:
-#       Install native pkgsrc tree
+##########################################################################
+#   Name:
+#       auto-install-pkgsrc-tree - Install /usr/pkgsrc on NetBSD
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-install-pkgsrc-tree
 #       
+#   Description:
+#       The
+#       .B auto-install-pkgsrc-tree
+#       command installs a native pkgsrc tree on a NetBSD system.
+#       To boostrap pkgsrc on other platforms, use auto-pkgsrc-setup(8).
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-setup(8)
+#
+#   History:
+#   Date        Name        Modification
 #   2012-10-10  Jason Bacon Begin
+#   2026-12-03  Jason Bacon Add man page template
+##########################################################################
 
 ##########################################################################
 #   Main
