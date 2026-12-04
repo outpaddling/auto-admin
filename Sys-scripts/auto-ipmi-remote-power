@@ -1,9 +1,42 @@
 #!/bin/sh -e
 
-#   Description:
-#       Issue IPMI power control over a node
+##########################################################################
+#   Name:
+#       auto-ipmi-remote-power - Power on or off a server using IPMI
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ipmi-remote-power IP-address on|off
 #       
+#   Description:
+#       The
+#       .B auto-ipmi-remote-power
+#       command powers on or off a remote server using ipmitool.
+#
+#       Caution: Powering off servers this way bypasses proper shutdown
+#       procedure.  It should never be used unless absolutely necessary.
+#       
+#   Arguments:
+#       IP-address  IP address of the server's configuration interface
+#       new-state   "on" or "off"
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-ipmi-remote-power 192.168.64.31 on
+#
+#   See also:
+#       auto-admin(8), auto-ipmi-install(8), auto-ipmi-remote-status(8), 
+#       auto-ipmi-passwd(8), ipmitool(8)
+#
+#   History:
+#   Date        Name        Modification
 #   2020-02-02  Jason Bacon Begin
+#   2026-12-04  Jason Bacon Add man page template
+##########################################################################
 
 usage()
 {

@@ -1,9 +1,38 @@
 #!/bin/sh -e
 
-#   Description:
-#       Enable/disable remote access via ipmitool
+##########################################################################
+#   Name:
+#       auto-ipmi-remote-access - Toggle IPMI access over the network
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ipmi-remote-access on|off
 #       
+#   Description:
+#       The
+#       .B auto-ipmi-remote-access
+#       command turns access to IPMI via the network on or off.
+#       
+#   Arguments:
+#       new-state   "on" or "off"
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-ipmi-remote-access on
+#
+#   See also:
+#       auto-admin(8), auto-ipmi-install(8), auto-ipmi-remote-status(8), 
+#       auto-ipmi-passwd(8), auto-ipmi-remote-power(8), ipmitool(8)
+#
+#   History:
+#   Date        Name        Modification
 #   2020-02-23  Jason Bacon Begin
+#   2026-12-04  Jason Bacon Add man page template
+##########################################################################
 
 usage()
 {

@@ -3,6 +3,8 @@
 today=$(date +%Y-%m-%d)
 echo $today
 
+git pull
+
 for script in Sys-scripts/* User-script/*; do
     if ! fgrep -q 'Add man page template' $script; then
 	printf "Next up: $script\n"
