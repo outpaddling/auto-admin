@@ -1,22 +1,77 @@
 #!/bin/sh -e
 
-
 ##########################################################################
-#   Script description:
-#       NFS mounts may be set to noauto since RHEL 7 "bg" option does
-#       not work, or to reduce boot time on FreeBSD, where each bg mount
-#       takes 1.5 minutes to time out by default.  This is especially
-#       helpful on the head node, which is likely to be booted before
-#       other file servers are up.
+#   Name:
+#       auto-mount-noautos - Mount all filesystems listed as noauto in fstab
 #
-#       This script can be run from cron as follows to check once/minute:
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-mount-noautos
+#       
+#   Description:
+#       The
+#       .B auto-mount-noautos
+#       command mounts all filesystems tagged as "noauto" in /etc/fstab.
+#       Filesystems tagged "noauto" are fixed and listed in fstab, but not
+#       mounted at boot time.  This is useful where other mount options
+#       are not desirable.
+#
+#       E.g. the "bg" (background) option starts a background process
+#       to mount filesystems that is not available at boot time.
+#       This is common with NFS filesystems on servers that may not be up yet.
+#
+#       However, the "bg" option does not work with some versions of Linux
+#       systemd.
+#
+#       On FreeBSD, "bg" can cause
+#       boot delays of over a minute before the system gives up on
+#       foreground mounting and starts the background process.  This
+#       can be overcome by using "bgnow" instead of "bg", which backgrounds
+#       the mount without attempting a foreground mount first.
+#
+#       Autofs is another option, which automatically mounts a filesystem
+#       when any process tries to access its mount point, and unmounts it
+#       after a period of inactivity.  Using autofs to mount certain
+#       filesystems may not be desirable, as mounting takes time, and
+#       therefore causes delays when the filesystem is first accessed
+#       after a period of inactivity.  Also, filesystems mounted via autofs
+#       are not listed in /etc/fstab, or by "df" or "mount", which
+#       causes them to be overlooked by some tools, and makes it harder
+#       for users to know they exist.
+#
+#       The auto-mount-noautos script can be run by cron(8) as follows
+#       to check once/minute:
 #
 #       * * * * * /usr/local/sbin/auto-mount-noautos \
 #           > /var/log/auto-mount-noautos 2>&1
+#
+#       Using auto-mount-noautos from cron (or the "bgnow" option on
+#       FreeBSD) makes it possible to cross-mount NFS servers (where
+#       two machines act as servers for each other) without risk of
+#       deadlock at boot time.  This is often desirable in clusters where
+#       the head node houses users' home directories for all nodes and
+#       others house large data stores for all nodes.  This allows the
+#       head node to be fully functional when no other servers are up,
+#       and have access to data once the file servers are up.
+#
+#   Arguments:
+#       None
 #       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Files:
+#       /etc/fstab
+#
+#   See also:
+#       auto-admin(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2021-02-22  J Bacon     Begin
+#   2026-12-05  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

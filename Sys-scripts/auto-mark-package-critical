@@ -2,7 +2,7 @@
 
 ##########################################################################
 #   Name:
-#       auto-mark-package-critical - Mark a package as critical for updates
+#       auto-mark-package-critical - Mark a package as critical for auto-update-system
 #
 #   Section:
 #       8
@@ -20,7 +20,7 @@
 #
 #       This should be used for packages that are essential to normal
 #       system function, such as a desktop-environment, and applications
-#       that are used on a daily basis.  The desktop-installer(1) script
+#       that are used on a daily basis.  The desktop-installer(8) script
 #       automatically marks the chosen desktop environment and several
 #       other packages.
 #       
