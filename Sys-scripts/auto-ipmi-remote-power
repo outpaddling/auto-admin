@@ -8,7 +8,7 @@
 #       8
 #
 #   Synopsis:
-#       auto-ipmi-remote-power IP-address on|off
+#       auto-ipmi-remote-power BMC-IP on|off
 #       
 #   Description:
 #       The
@@ -19,7 +19,7 @@
 #       procedure.  It should never be used unless absolutely necessary.
 #       
 #   Arguments:
-#       IP-address  IP address of the server's configuration interface
+#       BMC-IP      IP address of the baseboard management controller
 #       new-state   "on" or "off"
 #       
 #   Returns:

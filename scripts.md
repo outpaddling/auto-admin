@@ -52,9 +52,15 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-install-packages(8) | Install package(s) from binary or source |
 | auto-install-pkgsrc-tree(8) | Install /usr/pkgsrc on NetBSD |
 | auto-ipmi-install(8) | Install and enable ipmitool |
+| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-passwd(8) | Change the IPMI password |
+| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-access(8) | Toggle IPMI access over the network |
+| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-power(8) | Power on or off a server using IPMI |
+| auto-ipmi-install(1) | Install and enable ipmitool |
+| auto-ipmi-remote-status(8) |  Report remote server status using IPMI |
+| auto-krb-auth-setup(8) | Enable user authentication via a kerberos server |
 | auto-ldap-client-setup(8) | Configure authentication via LDAP |
 | auto-ldap-lookup(8) | Look up users on a remote LDAP or AD server |
 | auto-lock-local-pw(8) | Lock local password for a user |
