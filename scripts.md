@@ -61,6 +61,7 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-status(8) |  Report remote server status using IPMI |
 | auto-krb-auth-setup(8) | Enable user authentication via a kerberos server |
+| auto-last-update(8) | Report hours since last successful auto-update-system |
 | auto-ldap-client-setup(8) | Configure authentication via LDAP |
 | auto-ldap-lookup(8) | Look up users on a remote LDAP or AD server |
 | auto-lock-local-pw(8) | Lock local password for a user |
