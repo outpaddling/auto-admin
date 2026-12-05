@@ -61,6 +61,7 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-status(8) |  Report remote server status using IPMI |
 | auto-krb-auth-setup(8) | Enable user authentication via a kerberos server |
+| auto-detect-laptops(1) | Automatically configure hardware-specific tools |
 | auto-last-update(8) | Report hours since last successful auto-update-system |
 | auto-ldap-client-setup(8) | Configure authentication via LDAP |
 | auto-ldap-lookup(8) | Look up users on a remote LDAP or AD server |
@@ -68,7 +69,8 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-lock-user(8) | Lock out a user |
 | auto-ly-enable(8) | Enable the "ly" display manager |
 | auto-mark-install-from-source(8) | Mark a port for install/update |
-| auto-mark-package-critical(8) | Mark a package as critical for updates |
+| auto-detect-laptops(1) | Automatically configure hardware-specific tools |
+| auto-mark-package-critical(8) | Mark a package as critical for auto-update-system |
 | auto-mount-any(8) | Mount a filesystem of unknown type |
 | auto-mount-noautos(8) | Mount all filesystems listed as noauto in fstab |
 | auto-network-manager(8) | Menu for network management |
