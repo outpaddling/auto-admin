@@ -1,23 +1,80 @@
 #!/bin/sh
 
 ##########################################################################
-#   Script description:
-#       Appends a line to a text file if the search key provided
-#       is not already in the file.
+#   Name:
+#       auto-append-line - Append text to a file if not already present
 #
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-append-line [search-key] "text" path caller
+#       
+#   Description:
+#       The
+#       .B auto-append-line
+#       command appends "text" to the file "path" if the "text" or the optional
+#       "search-key" are not already present in the file.  The text or
+#       search key are checked using "grep -w", so they match against
+#       words as defined by grep(1).
+#
+#       If search-key is provided (i.e. there are four arguments),
+#       auto-append-line will append "text" if "search-key" is not found
+#       in the file.  This is useful where "text" is variable, e.g.
+#       moused_port="/dev/mouse-device".
+#
+#       If no search-key is provided (i.e. there are only three arguments),
+#       auto-append-line will append "text" if the full "text" is not
+#       present in the file.  This is a simpler interface to use where
+#       "text" is a fixed string.
+#
+#       If caller is not "nocomment", the new entry is wrapped in a
+#       comment as follows:
+#
+#       .nf
+#       .na
+#       # Added by auto-admin from $caller
+#       var=value
+#       # End $caller addition
+#       .ad
+#       .fi
+#
+#       Note that there are higher-level scripts, such as auto-set-sysctl(8)
+#       and auto-set-conf-var(8), and native tools such as sysrc(8) that
+#       handle most use cases where auto-set-conf-var is useful.  The
+#       auto-set-conf-var script is primarily used by higher-level
+#       scripts, but may be used directly where more flexibility is needed.
+#       
 #   Arguments:
-#       $1 = search key [optional]
-#       $2 = line to append if search key not found
-#       $3 = filename
-#       $4 = name of calling program, which is placed in a comment
-#            above the appended line.  Pass 'nocomment' to omit the comment.
-#
+#       search-key  Optional search key to look for instead of full text
+#       text        Text to append if search-key or text is not already present
+#       path        File to be modified
+#       caller      Name of the calling program (often $0 in scripts),
+#                   or "nocomment" if you do not want text wrapped in a comment
+#       
 #   Returns:
-#       NA
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-append-line moused_port "moused_port=/dev/psm0" /etc/rc.conf $0
+#       auto-set-conf-var moused_port /dev/psm0 /etc/rc.conf $0
+#       # As above with "nocomment" instead of "$0"
+#       sysrc moused_port=/dev/psm0
+#
+#   See also:
+#       auto-admin(8),
+#       auto-add-fdesc-mount(8), auto-add-hosts-entry(8), auto-add-proc-mount(8),
+#       auto-add-swap(8), auto-harden(8), auto-ipmi-install(8),
+#       auto-mark-install-from-source(8), auto-mark-package-critical(8),
+#       auto-nfs-add-share(8), auto-nfs-server-setup(8), auto-ports-wip-checkout(8),
+#       auto-pxe-installer-setup(8), auto-pxe-node-discover(8), auto-set-conf-var(8),
+#       auto-sound-driver-setup(8), auto-web-setup(8), auto-webcam-setup(8),
+#       auto-wifi-failover(8), sysrc(8)
 #
 #   History:
 #   Date        Name        Modification
 #   2012-01-08  Jason Bacon Begin
+#   2026-12-06  Jason Bacon Add man page template
 ##########################################################################
 
 ##########################################################################

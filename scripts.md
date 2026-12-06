@@ -15,7 +15,10 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-adduser(8) | Interactively add a user |
 | auto-admin-banner(8) | Display the auto-admin menu banner |
 | auto-amend-fstab(8) | Add mounts from an fstab fragment to /etc/fstab |
+| auto-append-line(8) | Append text to a file if not already present |
+| auto-ask(8) | Prompt for, read, and remember text input |
 | auto-autofs-nfs-setup(8) | Configure system as an autofs client |
+| auto-backup-file(8) | Conveniently create a backup copy of a file |
 | auto-change-group-gid(8) | Change numeric GID of a group |
 | auto-change-group-ownership(8) | Change group ownership of select files |
 | auto-change-nfsd-count(8) | Change the number of nfsd(8) processes/threads |
@@ -52,16 +55,11 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-install-packages(8) | Install package(s) from binary or source |
 | auto-install-pkgsrc-tree(8) | Install /usr/pkgsrc on NetBSD |
 | auto-ipmi-install(8) | Install and enable ipmitool |
-| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-passwd(8) | Change the IPMI password |
-| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-access(8) | Toggle IPMI access over the network |
-| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-power(8) | Power on or off a server using IPMI |
-| auto-ipmi-install(1) | Install and enable ipmitool |
 | auto-ipmi-remote-status(8) |  Report remote server status using IPMI |
 | auto-krb-auth-setup(8) | Enable user authentication via a kerberos server |
-| auto-detect-laptops(1) | Automatically configure hardware-specific tools |
 | auto-last-update(8) | Report hours since last successful auto-update-system |
 | auto-ldap-client-setup(8) | Configure authentication via LDAP |
 | auto-ldap-lookup(8) | Look up users on a remote LDAP or AD server |
@@ -69,7 +67,6 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-lock-user(8) | Lock out a user |
 | auto-ly-enable(8) | Enable the "ly" display manager |
 | auto-mark-install-from-source(8) | Mark a port for install/update |
-| auto-detect-laptops(1) | Automatically configure hardware-specific tools |
 | auto-mark-package-critical(8) | Mark a package as critical for auto-update-system |
 | auto-mount-any(8) | Mount a filesystem of unknown type |
 | auto-mount-noautos(8) | Mount all filesystems listed as noauto in fstab |
@@ -108,6 +105,7 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-set-umask(8) | Change default umask for all users |
 | auto-sound-driver-setup(8) | Detect and enable sound devices |
 | auto-su+j-toggle(8) | Enable or disable the UFS2 journal |
+| auto-sync-ports-branch(8) | Ensure ports branch matches binary packages |
 | auto-sync-pxe-root-pw(8) | Copy the root password from PXE install image |
 | auto-sys-manager(8) | Menu for common system settings |
 | auto-transfer-pw(8) | Transfer an encrypted password |

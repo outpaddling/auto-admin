@@ -133,7 +133,7 @@ FreeBSD$ports_repo_insert-kmods: {
 }
 EOM
     pkg upgrade -y
-    auto-check-ports-branch
+    auto-sync-ports-branch
     
     if [ 0$no_restart != 01 ]; then
 	printf "Restart services? (y/n) [y] "

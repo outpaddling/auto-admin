@@ -1,12 +1,86 @@
 #!/bin/sh
 
 ##########################################################################
-#   Script description:
-#       Prompt user and take input with a provided default value.
+#   Name:
+#       auto-ask - Prompt for, read, and remember text input
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ask tag prompt default
 #       
+#   Description:
+#       The
+#       .B auto-ask
+#       command prompts the user for a response, reads the response,
+#       and records it attached to a tag in ~/.config/auto-ask-responses,
+#       unless the environment variable AUTO_ASK_USE_DEFAULTS is set,
+#       in which case it simply returns the default response.
+#
+#       The response is written to the standard output, so auto-ask
+#       should be used with output capture, i.e. `` or $().
+#
+#       If the user enters nothing, auto-ask returns the default response.
+#       The prompt should indicate the valid responses, e.g. "(y/n)".
+#       Auto-ask displays the default response following the prompt
+#       using conventional notation, enclosing it in [].
+#
+#       "tag" is a name used to uniquely identify this question in the
+#       recorded responses.  It must be a single word without spaces or
+#       special shell characters, and must be unique across all calls
+#       to auto-ask.  The concatenation of the environment variable
+#       \$AUTO_ASK_TAG_PREFIX and tag is
+#       added to ~/.config/auto-ask-responses.  Suffix AUTO_ASK_TAG_PREFIX
+#       with a - if you would like a separator, e.g.
+#       
+#       export AUTO_ASK_TAG_PREFIX=desktop-installer-
+#
+#       Use of AUTO_ASK_TAG_PREFIX is highly recommended to avoid tag
+#       collisions across programs using auto-ask.  It is akin to using
+#       namespaces in modern programming languages.
+#       
+#       "prompt" must be enclosed in quotes if it contains spaces or
+#       special characters.
+#       
+#       "default" must also be enclosed in quotes if it contains
+#       spaces or special characters.
+#       
+#   Arguments:
+#       tag     Unique tag for the response to this question
+#       prompt  Question presented to user (should indicate default)
+#       default Default response if user enters nothing
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       export AUTO_ASK_TAG_PREFIX='desktop-installer-'
+#       resp=`auto-ask enable-xdm "Enable XDM graphical login? (y/n)" y`
+#
+#       Output: Enable XDM graphical login? (y/n) [y]
+#       Responses are saved under the tag "desktop-installer-enable-xdm".
+#
+#   Files:
+#       ~/.config/auto-ask-responses
+#
+#   Environment:
+#       If AUTO_ASK_USE_DEFAULTS is set (to anything), the user will
+#       not be prompted, and auto-ask will echo the default response
+#       from auto-ask-responses if possible, otherwise from argument 3.
+#       
+#       AUTO_ASK_TAG_PREFIX is prepended to tag.  This should be set to
+#       the name of the calling script or something similar to avoid tag
+#       name collisions with other scripts in
+#       ~/.config/auto-ask-responses.
+#
+#   See also:
+#       auto-admin(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2012-01-08  Jason Bacon Begin
+#   2026-12-06  Jason Bacon Add man page template
 ##########################################################################
 
 ##########################################################################
@@ -16,9 +90,9 @@
 tty=`tty`
 if [ $# != 3 ]; then
     cat << EOM > $tty
-Usage: $0 tag "question" default-answer
+Usage: $0 tag "prompt" default-answer
 
-    'tag' is a name used to uniquely identify this question in the
+    "tag" is a name used to uniquely identify this question in the
     recorded responses.  It must be a single word without spaces or
     special shell characters, and must be unique across all calls
     to $0.  The concatenation of \$AUTO_ASK_TAG_PREFIX and tag is
@@ -27,10 +101,10 @@ Usage: $0 tag "question" default-answer
     
     export AUTO_ASK_TAG_PREFIX=desktop-installer-
     
-    'question' must be enclosed in quotes if it contains spaces or
+    "prompt" must be enclosed in quotes if it contains spaces or
     special characters.
     
-    'default-answer' must also be enclosed in quotes if it contains
+    "default-answer" must also be enclosed in quotes if it contains
     spaces or special characters.
 
     Environment:

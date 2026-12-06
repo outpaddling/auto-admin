@@ -1,12 +1,42 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Make sure ports branch matches pkg repo
+#   Name:
+#       auto-sync-ports-branch - Ensure ports branch matches binary packages
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-sync-ports-branch
 #       
+#   Description:
+#       The
+#       .B auto-sync-ports-branch
+#       command ensures that the ports branch matches the binary package
+#       branch being used.  If not, the ports tree is removed and replaced
+#       by one matching the branch of the binary packages.
+#
+#       Note: This tool is specific to BSD-style package managers, such
+#       as DragonFly dports, FreeBSD ports, OpenBSD ports, and pkgsrc.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-sync-ports-branch
+#
+#   See also:
+#       auto-admin(8), auto-ports-branch(8), auto-pkg-branch(8),
+#       auto-ports-checkout(8), auto-ports-wip-checkout(8), ports(7)
+#
 #   History:
 #   Date        Name        Modification
 #   2020-04-16  J Bacon     Begin
+#   2026-12-06  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

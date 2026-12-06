@@ -1,12 +1,43 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Create backup copies of a file with ascending integer suffixes
+#   Name:
+#       auto-backup-file - Conveniently create a backup copy of a file
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-backup-file path
 #       
+#   Description:
+#       The
+#       .B auto-backup-file
+#       command creates a backup copy of "path", using the next available
+#       integer suffix.  I.e., if no backups exist, the backup file is
+#       named "path.1".  If "path.1" exists, "path.2" is used, and so on.
+#       This ensures that all previous versions of a file are saved.
+#
+#       Caution: If used frequently, a large number of backup files can
+#       accumulate.  It is the responsibility of the user or programming
+#       to maintain sanity.
+#       
+#   Arguments:
+#       path    The file to be backed up
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-backup-file /etc/fstab
+#
+#   See also:
+#       auto-admin(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2015-04-15  Jason Bacon Begin
+#   2026-12-06  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
