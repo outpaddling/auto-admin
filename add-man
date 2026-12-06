@@ -6,7 +6,8 @@ echo $today
 git pull
 
 for script in Sys-scripts/* User-scripts/*; do
-    if ! fgrep -q 'Add man page template' $script; then
+    # Don't generate man pages for symlinks
+    if [ ! -L $script ] && ! fgrep -q 'Add man page template' $script; then
 	printf "Next up: $script\n"
 	printf "Edit another script? [y]/n "
 	read again
