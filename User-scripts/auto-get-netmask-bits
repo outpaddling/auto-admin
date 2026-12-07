@@ -1,12 +1,39 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Show netmask of first non-loopback interface
+#   Name:
+#       auto-get-netmask-bits - Display the number of netmask bits for the first non-loopback IP address of this host
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-get-netmask-bits
 #       
+#   Description:
+#       The
+#       .B auto-get-netmask-bits
+#       command displays the number of netmask bits for the
+#       first listed non-loopback IP address of
+#       the calling host.  On multihomed hosts (those with more than
+#       one IP address), users should use ifconfig(8) or ip(8) directly
+#       and decide which IP is of interest.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-hex-to-octet(8), auto-octet-to-hex(8),
+#       auto-get-netmask(8), auto-get-ip(8), auto-get-network(8),
+#       ifconfig(8), ip(8) [Linux]
+#
 #   History:
 #   Date        Name        Modification
 #   2021-01-03  J Bacon     Begin
+#   2026-12-07  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

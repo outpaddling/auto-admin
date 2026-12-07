@@ -1,33 +1,56 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Quick and crude determination of fastest FreeBSD mirror site.
-#       This method uses a single ping to approximate download speed
-#       for each mirror.  This is unsophisticated since it uses only
-#       a single ping and ping time does not necessarily correlate well
-#       with transfer rate.  However, there is no way to accurately
-#       predict future transfer rates, so we use the quickest method
-#       possible to get a reasonable estimate, rather than waste time
-#       trying to do the impossible.
+#   Name:
+#       auto-fastest-mirror - Display URL of the fastest package mirror
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-fastest-mirror [-v]
+#       
+#   Description:
+#       The
+#       .B auto-fastest-mirror
+#       command attempts to determine which package mirror will provide
+#       the fastest downloads to the current location.  Note that actual
+#       download speeds will fluctuate significantly from moment to moment
+#       based on many factors, including load on any node along the route.
+#       Hence, auto-fastest mirror may report different mirror URLs
+#       at different times.
 #
 #       Setting AUTO_PACKAGEROOT will enable auto-install-packages
 #       to use the fastest mirror, without having PACKAGEROOT set
 #       globally.
 #
-#       Bourne: export AUTO_PACKAGEROOT=`auto-fastest-mirror`
-#       C:      setenv AUTO_PACKAGEROOT `auto-fastest-mirror`
-#
+#       .nf
+#       .na
+#       Bourne shell: export AUTO_PACKAGEROOT=`auto-fastest-mirror`
+#       C shell:      setenv AUTO_PACKAGEROOT `auto-fastest-mirror`
+#       .ad
+#       .fi
+#       
 #   Arguments:
 #       -v      Verbose mode: echo ping times of each server.
-#
+#       
 #   Returns:
-#       0
-#       Echoes URL of fastest site
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-fastest-mirror
+#
+#   Environment:
+#       PACKAGESITE - Override URL used by pkg(8)
+#       AUTO_PACKAGEROOT - Override URL used by auto-install-packages(8)
+#
+#   See also:
+#       auto-admin(8), auto-install-packages(8), pkg(8)
 #
 #   History:
 #   Date        Name        Modification
 #   2012-01-09  Jason Bacon Begin
+#   2026-12-07  Jason Bacon Add man page template
 ##########################################################################
 
 ##########################################################################
