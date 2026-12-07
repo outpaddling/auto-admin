@@ -2,8 +2,8 @@
 
 ##########################################################################
 #   Script description:
-#       Inserts a line to a text file after the search key if the search key provided
-#       is in the file.
+#       Inserts a line to a text file after the search key if the search
+#       key provided is found in the file.
 #
 #   Arguments:
 #       $1 = search key (if this text is NOT in file, then add the next argument's text)

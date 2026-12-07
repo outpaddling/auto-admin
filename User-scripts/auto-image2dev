@@ -29,11 +29,13 @@
 #       do not not pass back the exit status of the processes running under
 #       them.
 #
-#       The image file should be a complete disk image containing one
+#       The image file should be a complete disk image containing a
+#       parition table and one
 #       or more filesystems, such as a .iso file, a macOS .dmg file,
 #       or a FreeBSD .img installer image.
 #
-#       The device name can generally be determined by running dmesg
+#       The device name of removable storage such as a USB stick
+#       can generally be determined by running dmesg
 #       after connecting it.  On FreeBSD, device names are typically
 #       da0, da1, etc.  On Linux and NetBSD, sd0, sd1, etc.  The device
 #       name can be given with or without a /dev/ prefix.
@@ -50,6 +52,7 @@
 #   History:
 #   Date        Name        Modification
 #   2010?       Jason Bacon Begin
+#   2026-12-07  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
