@@ -60,6 +60,7 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-image2dev(8) | Write a disk image to a storage device |
 | auto-install-base-components(8) | Install base OS components |
 | auto-install-linux_base(8) | Install and enable Linux kernal compat |
+| auto-install-media-distname(8) | Construct media image distribution name |
 | auto-install-packages(8) | Install package(s) from binary or source |
 | auto-install-pkgsrc-tree(8) | Install /usr/pkgsrc on NetBSD |
 | auto-ipmi-install(8) | Install and enable ipmitool |
@@ -71,11 +72,13 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-last-update(8) | Report hours since last successful auto-update-system |
 | auto-ldap-client-setup(8) | Configure authentication via LDAP |
 | auto-ldap-lookup(8) | Look up users on a remote LDAP or AD server |
+| auto-localbase(8) | Display the prefix for package installations |
 | auto-lock-local-pw(8) | Lock local password for a user |
 | auto-lock-user(8) | Lock out a user |
 | auto-ly-enable(8) | Enable the "ly" display manager |
 | auto-mark-install-from-source(8) | Mark a port for install/update |
 | auto-mark-package-critical(8) | Mark a package as critical for auto-update-system |
+| auto-media-format(8) | Format storage media |
 | auto-mount-any(8) | Mount a filesystem of unknown type |
 | auto-mount-noautos(8) | Mount all filesystems listed as noauto in fstab |
 | auto-network-manager(8) | Menu for network management |

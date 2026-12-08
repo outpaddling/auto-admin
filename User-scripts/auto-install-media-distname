@@ -1,15 +1,41 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Fetch install media matching this installation
+#   Name:
+#       auto-install-media-distname - Construct media image distribution name
 #
-#   Arguments:
-#       Install media format (bootonly, disc1, dvd1, memstick, mini-memstick)
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-install-media-distname format
 #       
+#   Description:
+#       The
+#       .B auto-install-media-distname
+#       command constructs the distribution name of an install media
+#       image matching the calling
+#       operating system.  The user must specify the desired format.
+#       Each operating system provides a different set of formats,
+#       e.g. FreeBSD provides 'bootonly', 'disc1', 'dvd1', 'memstick',
+#       and 'mini-memstick'.
+#       
+#   Arguments:
+#       format  Desired format of the media image, OS-dependent
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-install-media-distname memstick
+#
+#   See also:
+#       auto-admin(8), auto-fetch-install-media(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2019-06-15  Jason Bacon Begin
+#   2026-12-08  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

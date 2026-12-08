@@ -1,22 +1,74 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
+#   Name:
+#       auto-media-format - Format storage media
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-media-format [--success-file file] device filesystem [label]
+#       
+#   Description:
+#       The
+#       .B auto-media-format
+#       command formats the storage device indicated by "device" with the
+#       filesystem indicated by "filesystem", and labels the volume
+#       with "label".
+#
+#       If --success-file file is provided, auto-media-format creates the
+#       empty file "file" upon successful completion.  This is useful
+#       when is is difficult to obtain exit status, such as when running
+#       certain terminal emulators with a subcommand.  It is the responsibility
+#       of the calling program to remove the file.
+#
+#       The following filesystems are supported by auto-media-format, though
+#       not all filesystems are supported on all platforms.  Fusefs must be
+#       installed and configured on most platforms in order to support most
+#       of these filesystems.
+#
+#       fat16 (Old DOS format for small drives < 2GB)
+#       fat32 (Old DOS format for larger drives)
+#       exfat (Standard for large FLASH media, recommended for portability)
+#       ntfs (Windows NT and later, proprietary)
+#       ufs2 (FreeBSD native, not readable on most other operating systems)
+#       ext4 (Linux native, not readable on most other operating systems)
+#
+#       The volume label is shown by many boot managers and other tools
+#       to help users identify the device.
+#
+#       * Warning: A UFS2 filesystem that is removed without being properly unmounted
+#       will be marked "dirty" and will not mount again until cleaned with:
+#
+#       fsck /dev/device
 #       
 #   Arguments:
+#       --success-file file Create a file to indicate successful completion
+#       device              Block device to format, with or without "/dev/"
+#       filesystem          The filesystem type desired
+#       label               Optional volume label to set for the device
 #       
 #   Returns:
-#       
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-media-format da0 exfat USBEXFAT
+#
+#   See also:
+#       auto-admin(8), fusefs(8), newfs(8), fsck(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2013-12-18  Jason Bacon Begin
+#   2026-12-08  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
 {
     cat << EOM
 
-Usage: $0 [--temp-file filename] device filesystem [label]
+Usage: $0 [--success-file file] device filesystem [label]
 
 Do not specify partition for device.  Drive will be automatically reformatted
 with a single partition.  E.g. use "da1", not "da1s1" or "da1p1".
@@ -122,8 +174,8 @@ pause()
 
 # Create file to flag successful format
 # Used by qmediamanager, which cannot get exit status through urxvt
-if [ "$1" = --temp-file ]; then
-    temp_file=$2
+if [ "$1" = --success-file ]; then
+    success_file=$2
     shift
     shift
 fi
@@ -227,8 +279,8 @@ EOM
     
     printf "New partition scheme:\n\n"
     gpart show $device
-    if [ -n "$temp_file" ]; then
-	touch $temp_file
+    if [ -n "$success_file" ]; then
+	touch $success_file
     fi
     ;;
 
@@ -285,8 +337,8 @@ EOM
     
     printf "New partition scheme:\n\n"
     gpt show $device
-    if [ -n "$temp_file" ]; then
-	touch $temp_file
+    if [ -n "$success_file" ]; then
+	touch $success_file
     fi
     ;;
 

@@ -1,16 +1,39 @@
 #!/bin/sh -e
 
 ##########################################################################
+#   Name:
+#       auto-localbase - Display the prefix for package installations
+#
+#   Section:
+#       8
+#
 #   Synopsis:
 #       auto-localbase
-#
-#   Description:
-#       Print the default LOCALBASE (prefix for add-on software) to the
-#       standard output.
 #       
+#   Description:
+#       The
+#       .B auto-localbase
+#       command displays the default prefix for package installations in the
+#       current environment.  If auto-using-pkgsrc(8) indicates that pkgsrc is
+#       present and active, the location is determined by auto-pkgsrc-prefix(2),
+#       which displays an installation-dependent value reflecting the
+#       prefix selected during pkgsrc boostrap.  Otherwise, auto-localbase
+#       displays the default location for the native package manager of
+#       the operating system.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-prefix(8), auto-using-pkgsrc(8)
+#
 #   History:
 #   Date        Name        Modification
-#   2021-12-15  Charlie &   Begin
+#   2021-12-15  Jason Bacon Begin
+#   2026-12-08  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
