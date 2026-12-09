@@ -1,12 +1,38 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Convert a networking octet to hexadecimal
+#   Name:
+#       auto-octet-to-hex - Convert octet IP address to hexadecimal
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-octet-to-hex octet
 #       
+#   Description:
+#       The
+#       .B auto-octet-to-hex
+#       command displays the hexadecimal IP address equivalent to the octet
+#       IP address provided as an argument.
+#       
+#   Arguments:
+#       octet   Octet IP address
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-octet-to-hex 192.168.0.3
+#
+#   See also:
+#       auto-admin(8), auto-get-ip(8), auto-get-netmask-bits(8),
+#       auto-get-netmask(8), auto-get-network(8), auto-hex-to-octet(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2020-02-04  Jason Bacon Begin
+#   2026-12-09  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

@@ -87,6 +87,8 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-nfs-client-setup(8) | Configure host as an NFS client |
 | auto-nfs-restart(8) | Restart NFS and associated services |
 | auto-nfs-server-setup(8) | Configure a host as an NFS server |
+| auto-octet-to-hex(8) | Convert octet IP address to hexadecimal |
+| auto-os-release(8) | Display the release of the calling system |
 | auto-passwd-user-expiration(8) | Set password expiration for a user |
 | auto-physmem(8) | Report physical memory size |
 | auto-pkg-latest(8) | Switch from snapshot to latest packages |
