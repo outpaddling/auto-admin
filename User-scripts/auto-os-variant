@@ -1,25 +1,55 @@
 #!/bin/sh -e
 
 ##########################################################################
+#   Name:
+#       auto-os-variant - Display the variant of the calling system
+#
+#   Section:
+#       8
+#
 #   Synopsis:
+#       auto-os-variant
 #       
 #   Description:
+#       The
+#       .B auto-os-variant
+#       command displays the variant of the calling operating system.
+#       This is used to distinguish between operating systems that
+#       are mostly the same and report the same name via auto-ostype(8),
+#       but have some important differences, such as FreeBSD and GhostBSD.
+#
+#       This allows most code to be easily shared between variants based on
+#       auto-ostype(8), and the few differences separated based on
+#       auto-os-variant.
 #       
 #   Arguments:
+#       None
 #       
 #   Returns:
+#       0 on success, non-zero error codes otherwise.
 #
 #   Examples:
+#       case $(auto-ostype) in
+#       FreeBSD)
+#           # Code shared by FreeBSD and GhostBSD
 #
-#   Files:
-#
-#   Environment:
+#           case $(auto-os-variant) in
+#           FreeBSD)
+#               # Code specific to FreeBSD
+#               ;;
+#           GhostBSD)
+#               # Code specific to GhostBSD
+#               ;;
+#           ;;
+#       esac
 #
 #   See also:
-#       
+#       auto-admin(8), auto-os-release(8), auto-ostype(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2023-10-09  Jason Bacon Begin
+#   2026-12-09  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

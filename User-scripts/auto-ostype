@@ -1,5 +1,57 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-ostype - Display the operating system type
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ostype
+#       
+#   Description:
+#       The
+#       .B auto-ostype
+#       command displays the general operating system type, with
+#       more specificity than uname(8).  The uname(8) command only
+#       identifies the kernel, which in the case of GNU/Linux systems,
+#       does not tell us much about the systems administration interface.
+#       Different GNU/Linux operating systems use a wide variety of
+#       different tools, different kernel versions, etc.
+#       The auto-ostype command, in contrast, identifies the distribution,
+#       such as RHEL or Debian, so we know how to install packages, etc.
+#
+#       Even finer distinctions can be made using auto-os-variant(8) and
+#       auto-os-release(8).
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       case $(auto-ostype) in
+#       Debian)
+#           ;;
+#       FreeBSD)
+#           ;;
+#       RHEL)
+#           ;;
+#       *)
+#           ;;
+#       esac
+#
+#   See also:
+#       auto-admin(8), auto-os-release(8), auto-os-variant(8)
+#
+#   History:
+#   Date        Name        Modification
+#   2026-12-09  Jason Bacon Add man page template
+##########################################################################
+
+
 kernel=`uname`
 case $kernel in
 Linux)
