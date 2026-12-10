@@ -35,16 +35,6 @@ case $# in
     ;;
 esac
 
-if [ $(basename $0) = auto-clean-pkgsrc ]; then
-    cat << EOM
-
-Warning: auto-clean-pkgsrc is deprecated.  Please update all your scripts
-to use auto-pkgsrc-clean instead.  The auto-clean-pkgsrc link will be
-removed on or after 2025-04-30.
-
-EOM
-fi
-
 # Only if the CURRENTLY ACTIVE tree has pkgin installed
 # OpenIndiana sh terminates script if which pkgin fails
 if [ -e $(auto-pkgsrc-prefix)/bin/pkgin ]; then

@@ -2,34 +2,47 @@
 
 ##########################################################################
 #   Name:
-#       auto-physmem - Report physical memory size
-#
-#   Synopsis:
-#       auto-physmem
+#       auto-physmem - Display physical memory size in bytes
 #
 #   Section:
 #       8
+#
+#   Synopsis:
+#       auto-physmem
 #       
 #   Description:
-#       Report the total physical memory, in bytes.
+#       The
+#       .B auto-physmem
+#       command displays the physical memory size of the calling system
+#       in bytes.  The approach for obtaining this information varies
+#       widely across platforms, from a simple sysctl on BSDs to parsing
+#       /proc/meminfo on Linux systems.  It can also often be determined
+#       using sysconf(8)/sysinfo(3) as the product of page size and
+#       physical pages, though the variable names used by these tools are
+#       not consistent across platforms.
 #       
 #   Arguments:
-#       None.
+#       None
 #       
 #   Returns:
 #       0 on success, non-zero if OS is not yet supported.
 #
 #   Examples:
-#       #!/bin/sh -e
-#
 #       printf "%s MiB\n" $((`auto-physmem` / 1024 / 1024))
+#       if [ $(auto-physmem) -lt 2147483648 ]; then
+#           ...
+#       fi
+#
+#   Files:
+#       /proc/meminfo [Linux]
 #
 #   See also:
-#       sysctl(8), /proc/meminfo (Linux)
-#       
+#       auto-admin(8), sysctl(8), sysconf(8), sysinfo(3), procfs(4) [Linux]
+#
 #   History:
 #   Date        Name        Modification
 #   2021-08-17  Jason Bacon Begin
+#   2026-12-10  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

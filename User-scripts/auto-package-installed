@@ -1,12 +1,43 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Return success if a package is installed
+#   Name:
+#       auto-package-installed - Return success if specified package is installed
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-package-installed category/port
 #       
+#   Description:
+#       The
+#       .B auto-package-installed
+#       command exits with success status 0 if the specified package is
+#       currently installed.  Like auto-install-packages(8), the
+#       package is specified as category/port or category/package,
+#       indicating the location in the ports or pkgsrc tree.  The
+#       package name is extracted from the ports/pkgsrc tree.  This
+#       approach avoids confusion with very similar package names.
+#       
+#   Arguments:
+#       category/{port,package} Location of the port/package in the tree
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       if ! auto-package-installed www/firefox; then
+#           ...
+#       fi
+#
+#   See also:
+#       auto-admin(8), auto-install-packages(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2012-01-08  Jason Bacon Begin
+#   2026-12-10  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
@@ -82,24 +113,24 @@ else
 	;;
 
     OpenBSD)
-        major_name=${name%-*}
-        if pkg_info ${name} | grep -q "^Information for inst:${name}" > /dev/null 2>&1; then
-            printf "$name is installed.\n"
-            exit 0;
-        elif pkg_info $major_name | grep -q "^Information for inst:${major_name}" > /dev/null 2>&1; then
-            version=$(pkg_info $major_name | grep "^Information for inst:" | awk '{print $NF}' | cut -d'-' -f2-)
-            installed="$major_name-$version"
-            if [ $installed != $name ]; then
-                printf "$installed is installed (your ports tree contains $name).\n"
-            fi
-        else
-            printf "$major_name is not installed.\n"
-            exit 1;
-        fi
-        ;;
+	major_name=${name%-*}
+	if pkg_info ${name} | grep -q "^Information for inst:${name}" > /dev/null 2>&1; then
+	    printf "$name is installed.\n"
+	    exit 0;
+	elif pkg_info $major_name | grep -q "^Information for inst:${major_name}" > /dev/null 2>&1; then
+	    version=$(pkg_info $major_name | grep "^Information for inst:" | awk '{print $NF}' | cut -d'-' -f2-)
+	    installed="$major_name-$version"
+	    if [ $installed != $name ]; then
+		printf "$installed is installed (your ports tree contains $name).\n"
+	    fi
+	else
+	    printf "$major_name is not installed.\n"
+	    exit 1;
+	fi
+	;;
     
     *)
-	printf "No FreeBSD ports or pkgsrc found.\n"
+	printf "No ports or pkgsrc tree found.\n"
 	exit 1
 	;;
     
