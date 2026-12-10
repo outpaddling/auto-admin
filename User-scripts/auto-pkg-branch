@@ -1,12 +1,37 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Determine the ports branch from which packages are installed
+#   Name:
+#       auto-pkg-branch - Display the branch in use for binary packages
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkg-branch
 #       
+#   Description:
+#       The
+#       .B auto-pkg-branch
+#       command displays the repository branch currently in use for
+#       installing binary packages, e.g. "latest" or a quarterly branch
+#       such as "2026Q4".  This must be the same as the branch used for
+#       installing from source, as reported by auto-ports-branch(8) or
+#       auto-pkgsrc-branch(8).
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-ports-branch(8)
+#
 #   History:
 #   Date        Name        Modification
-#   2020-04-16  Charlie &   Begin
+#   2020-04-16  Jason Bacon Begin
+#   2026-12-10  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

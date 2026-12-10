@@ -1,12 +1,36 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Determine the branch of the current ports tree
+#   Name:
+#       auto-pkgsrc-branch - Display the branch in use for pkgsrc source builds
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-branch
 #       
+#   Description:
+#       The
+#       .B auto-pkgsrc-branch
+#       command displays the repository branch currently in use for installing
+#       pkgsrc packages from source, e.g. "latest" or a quarterly branch
+#       such as "2026Q4".  This must be the same as the branch used for
+#       installing binary packages, as reported by auto-pkg-branch(8).
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-pkg-branch(8), auto-ports-branch(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2021-03-28  J Bacon     Begin
+#   2026-12-10  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

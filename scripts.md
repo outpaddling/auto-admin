@@ -94,7 +94,9 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-package-installed(8) | Return success if specified package is installed |
 | auto-passwd-user-expiration(8) | Set password expiration for a user |
 | auto-physmem(8) | Display physical memory size in bytes |
+| auto-pkg-branch(8) | Display the branch in use for binary packages |
 | auto-pkg-latest(8) | Switch from snapshot to latest packages |
+| auto-pkgsrc-branch(8) | Display the branch in use for pkgsrc source builds |
 | auto-pkgsrc-non-removable(8) | List all non-removable packages |
 | auto-ports-checkout(8) | Check out or clone a ports tree |
 | auto-ports-wip-checkout(8) | Install work-in-progress ports and tools |
