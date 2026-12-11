@@ -35,6 +35,7 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-disable-host-key-prompt(8) | Disable ssh warning for unknown host key |
 | auto-disable-service(8) | Disable a service |
 | auto-disable-tcp-timestamps(8) | Disable TCP timestamps to improve security |
+| auto-pkgsrc-clean(8) | Clean pkgsrc package cache and work directories |
 | auto-dreckly-setup(8) | Bootstrap a dreckly package manager tree |
 | auto-enable-autologout(8) | Set idle time limit for known shells |
 | auto-enable-passwdqc(8) | Enable password quality enforcement |
@@ -97,6 +98,9 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-pkg-branch(8) | Display the branch in use for binary packages |
 | auto-pkg-latest(8) | Switch from snapshot to latest packages |
 | auto-pkgsrc-branch(8) | Display the branch in use for pkgsrc source builds |
+| auto-pkgsrc-clean(8) | Clean pkgsrc package cache and work directories |
+| auto-pkgsrc-delete-all(8) | Remove all but the bare essential pkgsrc packages |
+| auto-pkgsrc-dir(8) | Display the path of the default pkgsrc tree |
 | auto-pkgsrc-non-removable(8) | List all non-removable packages |
 | auto-ports-checkout(8) | Check out or clone a ports tree |
 | auto-ports-wip-checkout(8) | Install work-in-progress ports and tools |

@@ -1,13 +1,42 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Print the path of the pkgsrc source tree for the currently active
-#       pkgsrc installation.
+#   Name:
+#       auto-pkgsrc-dir - Display the path of the default pkgsrc tree
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-dir
 #       
+#   Description:
+#       The
+#       .B auto-pkgsrc-dir
+#       command displays the path of the default pkgsrc tree if pkgsrc
+#       is installed.  The path is indicated by the environment variable
+#       PKGSRCDIR if it is defined.  Otherwise, auto-pkgsrc-dir checks
+#       for a directory matching the installation prefix into which
+#       auto-admin was installed.  Failing that, the default /usr/pkgsrc
+#       is used.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8),
+#       auto-pkgsrc-branch(8), auto-pkgsrc-make(8), auto-pkgsrc-setup(8),
+#       auto-pkgsrc-clean(8), auto-pkgsrc-non-removable(8), auto-pkgsrc-update(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-prefix(8), auto-pkgsrc-wip-checkout(8),
+#       auto-pkgsrc-remote-x11(8), auto-using-pkgsrc(8), pkgin(1)
+#
 #   History:
 #   Date        Name        Modification
 #   2018?       Jason Bacon Begin
+#   2026-12-11  Jason Bacon Add man page template
 ##########################################################################
 
 prefix=$(auto-pkgsrc-prefix)

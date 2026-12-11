@@ -1,12 +1,40 @@
 #!/bin/sh
 
 ##########################################################################
-#   Script description:
-#       Remove all installed packages
+#   Name:
+#       auto-pkgsrc-delete-all - Remove all but the bare essential pkgsrc packages
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-delete-all
 #       
+#   Description:
+#       The
+#       .B auto-pkgsrc-delete-all
+#       command removes all installed pkgsrc packages except those marked
+#       as non-removable, such as the bare
+#       essentials required for pkgsrc to function.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8),
+#       auto-pkgsrc-branch(8), auto-pkgsrc-make(8), auto-pkgsrc-setup(8),
+#       auto-pkgsrc-clean(8), auto-pkgsrc-non-removable(8), auto-pkgsrc-update(8),
+#       auto-pkgsrc-prefix(8), auto-pkgsrc-wip-checkout(8),
+#       auto-pkgsrc-dir(8), auto-pkgsrc-remote-x11(8), auto-using-pkgsrc(8),
+#       pkg_delete(1), pkgin(1)
+#
 #   History:
 #   Date        Name        Modification
 #   2016-01-07  Jason Bacon Begin
+#   2026-12-11  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
