@@ -1,15 +1,44 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
+#   Name:
+#       auto-pkgsrc-clean - Clean pkgsrc package cache and work directories
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-clean [pkgsrc-dir]
+#       
+#   Description:
+#       The
+#       .B auto-pkgsrc-clean
+#       command cleans the binary package cache and all work directories
+#       in a pkgsrc tree.  The user can specify the pkgsrc directory as
+#       as command-line argument.  By default, the pkgsrc directory is
+#       the output of auto-pkgsrc-dir(8).
 #       
 #   Arguments:
+#       pkgsrc-dir  Optional pkgsrc directory, default = `auto-pkgsrc-dir`
 #       
 #   Returns:
-#       
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-pkgsrc-clean
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-prefix(8),
+#       auto-pkgsrc-remote-x11(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-setup(8),
+#       auto-pkgsrc-dir(8), auto-pkgsrc-update(8),
+#       auto-pkgsrc-make(8), auto-pkgsrc-wip-checkout(8),
+#       auto-pkgsrc-non-removable(8), auto-using-pkgsrc(8), pkgin(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2015-05-13  root        Begin
+#   2026-12-11  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
