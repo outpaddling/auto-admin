@@ -1,5 +1,41 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-pkgsrc-make - Display path of make(1) command required by pkgsrc
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-make
+#       
+#   Description:
+#       The
+#       .B auto-pkgsrc-make
+#       command displays the absolute path of the make(1) command required
+#       by the active pkgsrc installation.  This is important because
+#       pkgsrc relies on specific features of BSD make, so GNU make and
+#       other implementations will not work for building pkgsrc packages.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-clean(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-dir(8),
+#       auto-pkgsrc-non-removable(8), auto-pkgsrc-prefix(8),
+#       auto-pkgsrc-setup(8), auto-pkgsrc-update(8),
+#       auto-pkgsrc-wip-checkout(8), auto-using-pkgsrc(8) 
+#
+#   History:
+#   Date        Name        Modification
+#   2026-12-12  Jason Bacon Add man page template
+##########################################################################
+
 prefix=$(auto-pkgsrc-prefix)
 if [ -e $prefix/bin/sbmake ]; then
     printf "$prefix/bin/sbmake\n"

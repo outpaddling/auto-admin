@@ -2,33 +2,38 @@
 
 ##########################################################################
 #   Name:
-#       auto-pkgsrc-non-removable - List all non-removable packages
+#       auto-pkgsrc-non-removable - List pkgsrc packages installed as non-removable
 #
 #   Section:
 #       8
 #
 #   Synopsis:
 #       auto-pkgsrc-non-removable
-#
+#       
 #   Description:
+#       The
 #       .B auto-pkgsrc-non-removable
-#       lists currently installed pkgsrc packages that are marked
-#       not for deletion to stdout.  Such packages cannot be deleted using
-#       pkg_delete, pkgin remove, or make deinstall, and can only be
-#       upgraded using "make replace".
+#       command lists currently installed pkgsrc packages that are marked
+#       non-removable.  These packages cannot be removed by pkgin(1),
+#       pkg_delete(1), or "make deinstall", and must instead be upgraded
+#       in-place, e.g. using "make replace".
 #       
 #   Arguments:
 #       None
 #       
 #   Returns:
-#       0 on success, 1 if no pkg_info command is found
+#       0 on success, non-zero error codes otherwise.
 #
 #   See also:
-#       pkg_info
-#       
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-clean(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-dir(8), auto-pkgsrc-make(8),
+#       auto-pkgsrc-prefix(8), auto-pkgsrc-setup(8),
+#       auto-pkgsrc-update(8), auto-pkgsrc-wip-checkout(8), auto-using-pkgsrc(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2023-10-08  J Bacon     Begin
+#   2026-12-12  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

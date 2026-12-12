@@ -101,7 +101,9 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-pkgsrc-clean(8) | Clean pkgsrc package cache and work directories |
 | auto-pkgsrc-delete-all(8) | Remove all but the bare essential pkgsrc packages |
 | auto-pkgsrc-dir(8) | Display the path of the default pkgsrc tree |
-| auto-pkgsrc-non-removable(8) | List all non-removable packages |
+| auto-pkgsrc-make(8) | Display path of make(1) command required by pkgsrc |
+| auto-pkgsrc-non-removable(8) | List pkgsrc packages installed as non-removable |
+| auto-pkgsrc-prefix(8) | Display installation prefix of active pkgsrc |
 | auto-ports-checkout(8) | Check out or clone a ports tree |
 | auto-ports-wip-checkout(8) | Install work-in-progress ports and tools |
 | auto-power-manager(8) | Simple menu for reboot, shutdown, sleep |
