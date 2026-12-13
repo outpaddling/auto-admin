@@ -1,5 +1,49 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-pkgsrc-wip-checkout - Clone pkgsrc-wip into active pkgsrc tree
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-wip-checkout
+#       
+#   Description:
+#       The
+#       .B auto-pkgsrc-wip-checkout
+#       command clones the pkgsrc-wip repository into the active pkgsrc
+#       tree at $(auto-pkgsrc-dir)/wip.
+#
+#       The user is prompted for a pkgsrc-wip username.  If entered,
+#       the tree is cloned from origin
+#       $username@wip.pkgsrc.org:/pkgsrc-wip.  Otherwise, a read-only
+#       tree cloned from git://wip.pkgsrc.org/pkgsrc-wip.git.
+#
+#       The user is then prompted for basic git user information, so
+#       that any commits to pkgsrc-wip will be properly credited.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-pkgsrc-wip-checkout
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-clean(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-dir(8), auto-pkgsrc-make(8),
+#       auto-pkgsrc-non-removable(8), auto-pkgsrc-prefix(8),
+#       auto-pkgsrc-setup(8), auto-pkgsrc-update(8), auto-using-pkgsrc(8)
+#
+#   History:
+#   Date        Name        Modification
+#   2026-12-12  Jason Bacon Add man page template
+##########################################################################
+
 cd $(auto-pkgsrc-dir)
 
 printf "pkgsrc-wip username? [none] "
@@ -14,6 +58,7 @@ git config pull.rebase true
 
 printf "\nEditing .gitconfig.\n\n"
 
+# Do this regardless, as the remote origin can be changed to allow commits.
 printf "Full name? "
 read name
 

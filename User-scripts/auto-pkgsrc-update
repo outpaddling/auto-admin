@@ -1,33 +1,43 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Synopsis:
-#       auto-pkgsrc-update
-#           [--sync-pkg-cache user@host] [--binary | --defaults]
+#   Name:
+#       auto-pkgsrc-update - Upgrade all installed pkgsrc packages
 #
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-pkgsrc-update [--binary | --defaults]
+#       
 #   Description:
-#       Update a pkgsrc tree and update binary packages using pkgin
-#       if available, or pkg_chk otherwise.  When run with no flags,
-#       auto-pkgsrc-update runs interactively, prompting the user
-#       to determine which components to update.
+#       The
+#       .B auto-pkgsrc-update
+#       command updates a pkgsrc tree, then updates all installed
+#       binary packages using pkgin if available, or pkg_chk otherwise.
+#       When run with no flags, auto-pkgsrc-update runs interactively,
+#       prompting the user to determine which components to update.
+#       When run with --defaults, everything is updated without user
+#       interaction.  When run with --binary, installed packages are
+#       updated via pkgin, but the pkgsrc tree is not updated.
 #       
 #   Arguments:
-#       --sync-pkg-cache user@host: rsync binary packages from user@host
-#       --binary: Update only binary packages
-#       --defaults: Update pkgsrc tree and installed packages
+#       --binary                    Update only binary packages
+#       --defaults                  Update pkgsrc tree and installed packages
 #       
 #   Returns:
-#       0 on success, non-zero error codes otherwise
+#       0 on success, non-zero error codes otherwise.
 #
 #   Examples:
 #       auto-pkgsrc-update --defaults
 #
 #   Files:
 #       $PREFIX/etc/auto-admin/critical-packages: Do not proceed
-#       with binary updates if packages listed here are not available
+#       with binary updates if packages listed here are not available.
 #
 #       $PREFIX/etc/auto-admin/install-from-source: Rebuild and install
 #       these packages from source even if binary packages are available
+#       via pkgin.
 #
 #   Environment:
 #       PKGSRCDIR: Overrides the default location of the pkgsrc tree,
@@ -35,17 +45,22 @@
 #       when the auto-admin package is installed.
 #
 #   See also:
-#       
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-clean(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-dir(8), auto-pkgsrc-make(8),
+#       auto-pkgsrc-non-removable(8), auto-pkgsrc-prefix(8),
+#       auto-pkgsrc-setup(8), auto-pkgsrc-wip-checkout(8), auto-using-pkgsrc(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2021-03-27  Jason Bacon Begin
+#   2026-12-12  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
 {
     cat << EOM
 
-Usage: $0 [--sync-pkg-cache user@host] [--binary | --defaults]
+Usage: $0 [--binary | --defaults]
 
 user@host is used to rsync packages from another host that has been updated
 more recently than this one.  This reduces load on the primary package servers

@@ -1,15 +1,45 @@
 #!/bin/sh
 
 ##########################################################################
-#   Script description:
-#       Print the value of a port/package make variable.
+#   Name:
+#       auto-print-make-variable - Display a make variable from a port/package
 #
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-print-make-variable [--base-dir dir] [--flavor flavor]
+#           category/{port|package} variable-name
+#       
+#   Description:
+#       Many ports/pkgsrc package parameters such as version, package name,
+#       dist URL, home page, dependencies, etc., are controlled by variables
+#       in the port/pkgsrc Makefile.
+#
+#       The
+#       .B auto-print-make-variable
+#       command displays the value of a make variable in a port or
+#       pkgsrc package.  This can be used to quickly determine things
+#       like the binary package name, latest available version, etc.
+#       
 #   Arguments:
-#       [-p prefix]   Defaults to prefix of active ports/pkgsrc tree
+#       --base-dir dir  Override the default ports or pkgsrc directory
+#       --flavor flavor FreeBSD: Report variable for the given port flavor
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-print-make-variable --flavor py312 biology/py-multiqc PKGNAME
+#       auto-print-make-variable lang/rust PORTVERSION
+#
+#   See also:
+#       auto-admin(8)
 #
 #   History:
 #   Date        Name        Modification
 #   2013-01-21  Jason Bacon Begin
+#   2026-12-12  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
