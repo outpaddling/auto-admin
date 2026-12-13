@@ -1,19 +1,46 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Copy ssh keys to another host.
-#       ssh-copy-keys is broken on some systems and may add duplicate keys.
+#   Name:
+#       auto-ssh-authorize - Install local ssh key on a remote host
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ssh-authorize remote-host
+#       
+#   Description:
+#       The
+#       .B auto-ssh-authorize
+#       command installs a local ssh key from the calling host on the remote
+#       host, which may be specified as either a hostname or IP address.
+#       The key is not copied if the local host is already listed in
+#       .ssh/authorized_keys on the remote host.
+#       If the local user does not have a host key in ~/.ssh, it is
+#       generated first using ssh-keygen(1).
 #
 #   Arguments:
-#       Same as you would use with ssh to the same host.
-#
+#       remote-host     Hostname or IP address of the remote host
+#       
 #   Returns:
 #       Exit status of ssh command that attempts to install keys.
+#
+#   Examples:
+#       auto-ssh-authorize 192.168.0.45
+#       auto-ssh-authorize my.remote.host
+#
+#   Files:
+#       ~/.ssh/id_rsa.pub
+#       ~/.ssh/authorized_keys
+#
+#   See also:
+#       auto-admin(8), auto-ssh-reverse-authorize(8)
 #
 #   History:
 #   Date        Name        Modification
 #   2014-11-14  Jason Bacon Begin
+#   2026-12-13  Jason Bacon Add man page template
 ##########################################################################
 
 usage()
@@ -42,6 +69,8 @@ eval remotehost="\${$#}"
 echo "Authorizing ${user}@$host on $remotehost."
 
 cd
+
+# FIXME: Don't assume rsa
 if [ ! -f .ssh/id_rsa.pub ] ; then
     if [ ! -e .ssh ]; then
 	mkdir .ssh

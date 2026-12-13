@@ -118,10 +118,12 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-ports-wip-checkout(8) | Install work-in-progress ports and tools |
 | auto-power-manager(8) | Simple menu for reboot, shutdown, sleep |
 | auto-print-make-variable(8) | Display a make variable from a port/package |
+| auto-print-timezone(8) | Display the configured timezone |
 | auto-pxe-installer-setup(8) | Configure PXE install server |
 | auto-pxe-node-discover(8) | Watch for and configure new nodes |
 | auto-remove-from-group(8) | Remove a user from a supplemental group |
 | auto-remove-user(8) | Remove a user |
+| auto-replace-file(8) | Conveniently back up and replace a file |
 | auto-restart-services(8) | Restart all enabled services |
 | auto-restore-ownership(8) | Restore ownership of files |
 | auto-restore-pw(8) | Restore a password from encrypted password file |
@@ -138,7 +140,10 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-set-memory-limits(8) | Set per-process virtual memory limits |
 | auto-set-sysctl(8) | Immediately and permanently set a sysctl variable |
 | auto-set-umask(8) | Change default umask for all users |
+| auto-software-manager(8) | Menu for common software management tasks |
 | auto-sound-driver-setup(8) | Detect and enable sound devices |
+| auto-ssh-authorize(8) | Install local ssh key on a remote host |
+| auto-ssh-reverse-authorize(8) | Install remote ssh key on local host |
 | auto-su+j-toggle(8) | Enable or disable the UFS2 journal |
 | auto-sync-ports-branch(8) | Ensure ports branch matches binary packages |
 | auto-sync-pxe-root-pw(8) | Copy the root password from PXE install image |
@@ -150,12 +155,15 @@ install auto-admin using your chosen package manager and run `man script`
 | auto-unsupported-release(8) | Display a user-friendly message for unsupported OS releases |
 | auto-update-devfs-conf(8) | Add entries to devfs.conf |
 | auto-update-devfs-rules(8) | Add entries to devfs.rules |
+| auto-update-manager(8) | Menu for common software update tasks |
 | auto-update-system(8) | Update all components of the system, ensuring compatibility |
 | auto-upgrade-base(8) | Upgrade to a new release of the base system |
-| auto-user-admin(8) | Menu for user management |
 | auto-user-manager(8) | Menu for common user management tasks |
 | auto-useradd(8) | Platform-independent useradd tool |
+| auto-using-pkgsrc(8) | Return success if a pkgsrc tree is present |
 | auto-using-pkgbase(8) | Return success if pkgbase is enabled |
+| auto-using-pkgsrc(8) | Return success if a pkgsrc tree is present |
+| auto-wacom-map-display(8) | Map a Wacom tablet display |
 | auto-wacom-setup(8) | Install and enable Wacom X11 driver |
 | auto-web-self-sign(8) | Generate and activate a self-signed certificate |
 | auto-web-setup(8) | Install and activate a web server |

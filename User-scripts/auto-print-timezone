@@ -1,5 +1,42 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-print-timezone - Display the configured timezone
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-print-timezone
+#       
+#   Description:
+#       The
+#       .B auto-print-timezone
+#       command displays the configured timezone.  Obtaining this information
+#       requires different approaches on different POSIX platforms, i.e.
+#       there is no POSIX standard UI.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Files:
+#       /etc/localtime, /usr/share/zoneinfo
+#
+#   Environment:
+#       TZ
+#
+#   See also:
+#       auto-admin(8), auto-fix-date(8)
+#
+#   History:
+#   Date        Name        Modification
+#   2026-12-13  Jason Bacon Add man page template
+##########################################################################
+
 case $(auto-ostype) in
 FreeBSD)
     # /etc/localtime is a copy of one of the files under /usr/share/zoneinfo

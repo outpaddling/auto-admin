@@ -1,9 +1,46 @@
 #!/bin/sh -e
 
+##########################################################################
+#   Name:
+#       auto-using-pkgsrc - Return success if a pkgsrc tree is present
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-using-pkgsrc
+#       
+#   Description:
+#       The
+#       .B auto-using-pkgsrc
+#       command returns success (exit code 0) if the system is using
+#       the pkgsrc package manager.
+#       
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       if auto-using-pkgsrc; then
+#           ...
+#       fi
+#
+#   See also:
+#       auto-admin(8), auto-pkgsrc-branch(8), auto-pkgsrc-clean(8),
+#       auto-pkgsrc-delete-all(8), auto-pkgsrc-dir(8), auto-pkgsrc-make(8),
+#       auto-pkgsrc-non-removable(8), auto-pkgsrc-prefix(8),
+#       auto-pkgsrc-setup(8), auto-pkgsrc-update(8), auto-pkgsrc-wip-checkout(8)
+#
+#   History:
+#   Date        Name        Modification
+#   2026-12-13  Jason Bacon Add man page template
+##########################################################################
+
 # FIXME: Is this the best way to detect a pkgsrc tree?
 if [ -e "$(auto-pkgsrc-prefix)" ]; then
     exit 0;
 else
     exit 1;
 fi
-

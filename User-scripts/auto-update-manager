@@ -1,12 +1,36 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
-#       Manage software packages
+#   Name:
+#       auto-update-manager - Menu for common software update tasks
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-update-manager
 #       
+#   Description:
+#       The
+#       .B auto-update-manager
+#       command presents a simple text menu for software update tasks such
+#       as upgrading installed packages, upgrading the base operating
+#       system, changing the package repository, etc.
+#
+#   Arguments:
+#       None
+#       
+#   Returns:
+#       Always returns 0
+#
+#   See also:
+#       auto-admin(8), auto-software-manager(8), auto-update-system(8),
+#       auto-pkgsrc-update(8), auto-upgrade-base(8), auto-pkg-latest(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2020-12-27  J Bacon     Begin
+#   2026-12-13  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

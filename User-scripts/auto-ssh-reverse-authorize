@@ -1,15 +1,44 @@
 #!/bin/sh -e
 
 ##########################################################################
-#   Script description:
+#   Name:
+#       auto-ssh-reverse-authorize - Install remote ssh key on local host
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-ssh-reverse-authorize remote-host
+#       
+#   Description:
+#       The
+#       .B auto-ssh-authorize
+#       command installs an ssh key from the remote host, which may be
+#       specified as either a hostname or IP address, on the calling host.
+#       The key is not copied if the remote host is already listed in
+#       .ssh/authorized_keys on the local host.
 #       
 #   Arguments:
+#       remote-host     Hostname or IP address of the remote host
 #       
 #   Returns:
-#       
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-ssh-reverse-authorize 192.168.0.45
+#       auto-ssh-reverse-authorize my.remote.host
+#
+#   Files:
+#       ~/.ssh/id_rsa.pub
+#       ~/.ssh/authorized_keys
+#
+#   See also:
+#       auto-admin(8), auto-ssh-authorize(8)
+#
 #   History:
 #   Date        Name        Modification
-#   2015-12-21  root        Begin
+#   2015-12-21  Jason Bacon Begin
+#   2026-12-13  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

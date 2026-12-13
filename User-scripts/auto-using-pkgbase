@@ -37,7 +37,11 @@
 #       /etc/pkg/FreeBSD.conf, /usr/local/etc/pkg/repos
 #
 #   See also:
-#       pkg-repositories(8), freebsd-update(8)
+#       auto-admin(8), pkg-repositories(8), freebsd-update(8)
+#
+#   History:
+#       Date        Name        Modification
+#       2026-12-13  Jason Bacon Add man page template
 ##########################################################################
 
 usage()

@@ -1,17 +1,38 @@
 #!/bin/sh
 
 ##########################################################################
-#   Script description:
-#       Replace old file with a new file, first creating a backup of
-#       old file.
+#   Name:
+#       auto-replace-file - Conveniently back up and replace a file
+#
+#   Section:
+#       8
+#
+#   Synopsis:
+#       auto-replace-file new old
 #       
+#   Description:
+#       The
+#       .B auto-replace-file
+#       command replaces the file "old" with the file "new", after creating
+#       a backup of the file "old" using auto-backup-file(8).
+#       
+#   Arguments:
+#       old     The file to be replaced
+#       new     The new file to replace "old"
+#       
+#   Returns:
+#       0 on success, non-zero error codes otherwise.
+#
+#   Examples:
+#       auto-replace-file new-global-xsession /usr/local/etc/X11/xdm/Xsession
+#
+#   See also:
+#       auto-admin(8), auto-backup-file(8)
+#
 #   History:
 #   Date        Name        Modification
 #   2012-01-08  Jason Bacon Begin
-##########################################################################
-
-##########################################################################
-#   Main
+#   2026-12-13  Jason Bacon Add man page template
 ##########################################################################
 
 if [ $# != 2 ]; then

@@ -14,6 +14,7 @@ for script in $(ls -F *-scripts/* | grep '@$'); do
 	if [ -e Man/$source.8 ]; then
 	    printf "$base -> $source\n"
 	    (cd Man && ln -s $source.8 $base.8)
+	    git add Man/$base.8
 	fi
     fi
 done
