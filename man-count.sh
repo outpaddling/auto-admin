@@ -3,9 +3,9 @@
 printf "Man:       %s\n" $(ls Man/* | wc -l)
 printf "*-scripts: %s\n" $(ls *-scripts/* | wc -l)
 printf "TBD:\n"
-for file in $(ls *-scripts/*); do
-    if [ ! -e Man/$(basename $file).8 ]; then
-	echo $file
+for script in $(ls *-scripts/*); do
+    if ! fgrep -q 'Add man page template' $script; then
+	echo $script
     fi
 done
 
