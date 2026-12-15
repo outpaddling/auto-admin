@@ -458,7 +458,7 @@ cat << EOM
 *                                                                     *
 *     auto-restart-services                                           *
 *                                                                     *
-*   - Reboot if the kernel or kernel modules have been updated.       *
+*   - Reboot if the kernel has been updated.                          *
 ***********************************************************************
 
 EOM
