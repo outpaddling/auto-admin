@@ -102,7 +102,11 @@ command-line.
 EOM
 
 # auto-man2man is available in wip/auto-dev (FreeBSD ports and pkgsrc)
-auto-man2man Man/auto-* >> Man/auto-admin.8
+for file in Man/auto-*; do
+    if [ $file != Man/auto-admin ]; then
+	auto-man2man $file >> Man/auto-admin.8
+    fi
+done
 
 cat << EOM >> Man/auto-admin.8
 .ad
