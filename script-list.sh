@@ -64,7 +64,15 @@ updating the system, managing users, services, etc.
 EOM
 
 # auto-man2man is available in wip/auto-dev (FreeBSD ports and pkgsrc)
-auto-man2man Man/* >> Man/auto-admin.8
+for file in Man/*; do
+    if [ $file != Man/auto-admin.8 ]; then
+	name_line=$(auto-man2man $file)
+	echo $name_line
+	if [ -n "$name_line" ]; then
+	    auto-man2man $file >> Man/auto-admin.8
+	fi
+    fi
+done
 
 cat << EOM >> Man/auto-admin.8
 .ad
