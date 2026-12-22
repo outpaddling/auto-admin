@@ -51,7 +51,9 @@ fi
 	
 case $(auto-ostype) in
 FreeBSD)
-    if ! dmesg | egrep -iq '^ugen.*Webcam|^ugen.*camera'; then
+    #egrep -i '^ugen.*Webcam|^ugen.*camera' /var/run/dmesg.boot
+    #exit
+    if ! egrep -iq '^ugen.*Webcam|^ugen.*camera' /var/run/dmesg.boot; then
 	printf "No webcam detected.  Install a webcam and run $0 again.\n"
 	exit 1
     fi
@@ -72,7 +74,7 @@ FreeBSD)
     auto-enable-service devd $0
     sleep 2
     
-    dmesg | grep ^ugen | grep -E -i 'Webcam|camera' | sort | uniq
+    grep ^ugen /var/run/dmesg.boot | grep -E -i 'Webcam|camera' | sort | uniq
     while [ -z "$ugen" ]; do
 	printf "ugen device? (e.g. 1.5) "
 	read ugen
